@@ -212,7 +212,7 @@
     });
   }
 
-  /* 6. Web3 Neural Mesh Canvas (Hero Background) */
+  /* 6. Subtle Architectural Mesh Canvas (Hero Background) */
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const meshCanvas = document.getElementById('heroMeshCanvas');
 
@@ -221,7 +221,6 @@
     let width = 0;
     let height = 0;
     let nodes = [];
-    const mouse = { x: -9999, y: -9999 };
 
     const resize = () => {
       const rect = meshCanvas.parentElement.getBoundingClientRect();
@@ -232,13 +231,13 @@
       meshCanvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(Math.floor((width * height) / 19000), 65);
+      const count = Math.min(Math.floor((width * height) / 26000), 42);
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: Math.random() * 1.6 + 1.2
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        r: 1.3
       }));
     };
 
@@ -253,31 +252,20 @@
         if (n.x < 0 || n.x > width) n.vx *= -1;
         if (n.y < 0 || n.y > height) n.vy *= -1;
 
-        // Subtle mouse repulsion/attraction
-        const dxm = mouse.x - n.x;
-        const dym = mouse.y - n.y;
-        const distM = Math.hypot(dxm, dym);
-        if (distM < 160 && distM > 0) {
-          n.x += (dxm / distM) * 0.35;
-          n.y += (dym / distM) * 0.35;
-        }
-
-        // Draw node
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = i % 3 === 0 ? 'rgba(45, 212, 191, 0.75)' : 'rgba(96, 165, 250, 0.75)';
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
         ctx.fill();
 
-        // Connect nearby nodes
         for (let j = i + 1; j < nodes.length; j += 1) {
           const m = nodes[j];
           const dist = Math.hypot(n.x - m.x, n.y - m.y);
-          if (dist < 135) {
-            const alpha = (1 - dist / 135) * 0.28;
+          if (dist < 140) {
+            const alpha = (1 - dist / 140) * 0.22;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(96, 165, 250, ${alpha.toFixed(3)})`;
+            ctx.strokeStyle = `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -287,46 +275,12 @@
       requestAnimationFrame(draw);
     };
 
-    meshCanvas.parentElement.addEventListener('mousemove', (e) => {
-      const rect = meshCanvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    });
-
-    meshCanvas.parentElement.addEventListener('mouseleave', () => {
-      mouse.x = -9999;
-      mouse.y = -9999;
-    });
-
     window.addEventListener('resize', resize);
     resize();
     requestAnimationFrame(draw);
   }
 
-  /* 7. 3D Tilt on Hero Card & Spotlight Glow on Cards */
-  const heroCard = document.querySelector('.hero-card');
-  if (heroCard && !prefersReducedMotion) {
-    heroCard.addEventListener('mousemove', (e) => {
-      const rect = heroCard.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      heroCard.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
-    });
-
-    heroCard.addEventListener('mouseleave', () => {
-      heroCard.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-    });
-  }
-
-  document.querySelectorAll('.service-card, .why-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-    });
-  });
-
-  /* 8. Scroll-Triggered Staggered Reveal */
+  /* 7. Subtle Scroll-Triggered Reveal */
   const revealTargets = document.querySelectorAll(
     '.service-card, .split, .why-card, .project-card, .testimonial-card, .faq-item, .cta-banner'
   );
