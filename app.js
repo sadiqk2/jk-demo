@@ -285,7 +285,7 @@
 
   /* 7. Subtle Scroll-Triggered Reveal */
   const revealTargets = document.querySelectorAll(
-    '.service-card, .split, .why-card, .project-card, .testimonial-card, .faq-item, .cta-banner'
+    '.service-card, .split, .why-card, .engagement-card, .project-card, .testimonial-card, .faq-item, .cta-banner'
   );
 
   if (revealTargets.length && 'IntersectionObserver' in window && !prefersReducedMotion) {

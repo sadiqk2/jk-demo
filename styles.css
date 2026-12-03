@@ -1477,6 +1477,84 @@ textarea.form-control {
   font-size: 0.84rem;
 }
 
+/* Enterprise Governance Strip & Engagement Models */
+.governance-bar {
+  background: #0d121c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.9rem 0;
+  color: #cbd5e1;
+}
+
+.governance-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.governance-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+.governance-item svg {
+  color: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.engagement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.engagement-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.engagement-card__tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 0.65rem;
+  display: block;
+}
+
+.engagement-card__title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.engagement-card__desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.engagement-card__meta {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-light);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
 /* Subtle Scroll Reveal */
 .reveal {
   opacity: 0;
@@ -1516,7 +1594,8 @@ textarea.form-control {
   .services-grid,
   .why-grid,
   .portfolio-grid,
-  .testimonials-grid {
+  .testimonials-grid,
+  .engagement-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1556,6 +1635,7 @@ textarea.form-control {
   .why-grid,
   .portfolio-grid,
   .testimonials-grid,
+  .engagement-grid,
   .footer-grid,
   .form-row,
   .feature-points {
