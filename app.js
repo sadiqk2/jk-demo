@@ -192,6 +192,8 @@
       const phone = contactForm.querySelector('#phone')?.value.trim();
       const email = contactForm.querySelector('#email')?.value.trim();
       const service = contactForm.querySelector('#service')?.value;
+      const budget = contactForm.querySelector('#budget')?.value;
+      const timeline = contactForm.querySelector('#timeline')?.value;
       const details = contactForm.querySelector('#details')?.value.trim();
 
       if (!name || !email || !details) {
@@ -203,7 +205,8 @@
         return;
       }
 
-      formStatus.innerHTML = `<strong>Thank you, ${name}!</strong> Your inquiry for <strong>${service || 'your project'}</strong> has been prepared. Our Srinagar team will reach out to <strong>${email}</strong>${phone ? ` or <strong>${phone}</strong>` : ''} within 1 business day.`;
+      const scopeSummary = [service, budget, timeline].filter(Boolean).join(' · ');
+      formStatus.innerHTML = `<strong>Thank you, ${name}!</strong> Your inquiry (<strong>${scopeSummary || 'Custom Project'}</strong>) has been prepared. Our Srinagar team will reach out to <strong>${email}</strong>${phone ? ` or <strong>${phone}</strong>` : ''} within 1 business day.`;
       formStatus.style.background = '#ecfdf5';
       formStatus.style.borderColor = '#a7f3d0';
       formStatus.style.color = '#065f46';
@@ -301,5 +304,139 @@
     );
 
     revealTargets.forEach((el) => observer.observe(el));
+  }
+
+  /* 8. Clickable Case Study Modal */
+  const caseStudies = [
+    {
+      cat: 'E-Commerce',
+      title: 'Multi-Vendor Artisan Marketplace',
+      metric: '3.2× Faster Checkout',
+      challenge: 'Regional craft sellers struggled with a slow, fragmented checkout flow and manual order reconciliation across spreadsheets.',
+      solution: 'Engineered a multi-vendor Laravel marketplace with isolated seller portals, automated shipping rate calculation, and a streamlined one-page mobile checkout.',
+      deliverables: [
+        'Vendor onboarding, inventory & payout dashboard',
+        'Multi-currency payment gateway integration',
+        'Mobile-first checkout with sub-second page transitions'
+      ],
+      tags: ['Laravel', 'MySQL', 'Payment API']
+    },
+    {
+      cat: 'Custom ERP & CRM',
+      title: 'Healthcare Clinic & Billing Suite',
+      metric: '40% Ops Time Saved',
+      challenge: 'Multi-department clinics were relying on disconnected desktop billing tools and paper appointment logs, causing patient bottlenecks.',
+      solution: 'Built a unified, role-based cloud suite in Symfony and MySQL covering patient intake, doctor scheduling, automated invoicing, and audit logs.',
+      deliverables: [
+        'Role-based access for reception, doctors & billing',
+        'Automated PDF invoicing & daily financial reconciliation',
+        'Encrypted cloud database with scheduled backups'
+      ],
+      tags: ['PHP / Symfony', 'MySQL', 'Cloud']
+    },
+    {
+      cat: 'Web Platform',
+      title: 'University Admissions & LMS Portal',
+      metric: '99.9% Uptime',
+      challenge: 'Peak admissions traffic repeatedly overwhelmed the legacy static portal, stalling student registrations and fee payments.',
+      solution: 'Re-architected the admissions and student record portal on .NET with queued application processing, SSO authentication, and responsive mobile forms.',
+      deliverables: [
+        'High-concurrency online application & document upload',
+        'Integrated fee collection & receipt generation',
+        'Single Sign-On (SSO) & student record management'
+      ],
+      tags: ['.NET', 'Responsive UI', 'SSO']
+    },
+    {
+      cat: 'Mobile App',
+      title: 'Hospitality & Tour Booking App',
+      metric: 'iOS & Android',
+      challenge: 'Travelers booking multi-day itineraries lacked real-time schedule updates, offline access, and direct concierge communication.',
+      solution: 'Delivered cross-platform iOS and Android apps backed by a Node.js API for live booking confirmations, itinerary tracking, and push alerts.',
+      deliverables: [
+        'Native-feel iOS & Android booking companion',
+        'Real-time itinerary sync & push notifications',
+        'Direct in-app concierge messaging'
+      ],
+      tags: ['Node.js', 'Mobile API', 'Push Alerts']
+    },
+    {
+      cat: 'Custom ERP & CRM',
+      title: 'Real Estate & Lead Management CRM',
+      metric: 'Real-Time Inventory',
+      challenge: 'Property agents lost qualified inquiries across WhatsApp, email, and spreadsheets with no centralized pipeline visibility.',
+      solution: 'Developed a custom Laravel CRM that captures web leads automatically, matches prospects to live inventory, and tracks agent follow-ups.',
+      deliverables: [
+        'Automated lead capture & agent assignment rules',
+        'Live property inventory & client document vault',
+        'Executive conversion & pipeline analytics'
+      ],
+      tags: ['Laravel', 'REST API', 'Analytics']
+    },
+    {
+      cat: 'Web Platform',
+      title: 'Biotech & NGO Transparency Hub',
+      metric: 'WCAG AA Accessible',
+      challenge: 'An international research initiative needed a compliant, multilingual public portal paired with a private donor reporting intranet.',
+      solution: 'Built an accessible, SEO-structured PHP web platform with searchable research archives and a secure role-gated intranet for stakeholders.',
+      deliverables: [
+        'WCAG AA accessible multilingual public portal',
+        'Searchable research & publication repository',
+        'Private donor reporting intranet'
+      ],
+      tags: ['PHP', 'SEO', 'Intranet']
+    }
+  ];
+
+  const caseModal = document.getElementById('caseModal');
+  if (caseModal) {
+    const closeBtn = document.getElementById('caseModalClose');
+    const catEl = document.getElementById('caseModalCat');
+    const titleEl = document.getElementById('caseModalTitle');
+    const metricEl = document.getElementById('caseModalMetric');
+    const challengeEl = document.getElementById('caseModalChallenge');
+    const solutionEl = document.getElementById('caseModalSolution');
+    const deliverablesEl = document.getElementById('caseModalDeliverables');
+    const tagsEl = document.getElementById('caseModalTags');
+
+    const openCaseModal = (index) => {
+      const data = caseStudies[index];
+      if (!data) return;
+
+      catEl.textContent = data.cat;
+      titleEl.textContent = data.title;
+      metricEl.textContent = data.metric;
+      challengeEl.textContent = data.challenge;
+      solutionEl.textContent = data.solution;
+      deliverablesEl.innerHTML = data.deliverables.map((d) => `<li>• ${d}</li>`).join('');
+      tagsEl.innerHTML = data.tags.map((t) => `<span class="tag-light">${t}</span>`).join('');
+
+      caseModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    };
+
+    const closeCaseModal = () => {
+      caseModal.hidden = true;
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('.project-card[data-case-id]').forEach((card) => {
+      card.addEventListener('click', () => openCaseModal(Number(card.dataset.caseId)));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCaseModal(Number(card.dataset.caseId));
+        }
+      });
+    });
+
+    closeBtn?.addEventListener('click', closeCaseModal);
+    caseModal.addEventListener('click', (e) => {
+      if (e.target === caseModal) closeCaseModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !caseModal.hidden) closeCaseModal();
+    });
   }
 })();
