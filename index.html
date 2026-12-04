@@ -3,871 +3,492 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cobient® — Web Design, Custom Software &amp; Digital Solutions</title>
-  <meta name="description" content="Cobient® is a full-service software and web engineering company in Srinagar, India. Since 2010, we have delivered 500+ websites, custom CRM/ERP platforms, e-commerce systems, and mobile apps worldwide." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Cobient® — Enterprise Web Platforms &amp; Custom Business Software" />
-  <meta property="og:description" content="Full-stack web development, custom CRM/ERP software, e-commerce systems, and iOS/Android mobile applications engineered for growth since 2010." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>KONGWATTAN — Natural Floral Honey | Beekeepers Since 1962</title>
+  <meta name="description" content="Kongwattan Natural Floral Honey (كونغوتن) — Pure, raw, farm-to-bottle Himalayan honey from Kashmir. Beekeepers since 1962." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
-  <!-- Top Utility Bar -->
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <div class="topbar__left">
-        <a href="tel:+919596469850" class="topbar__item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          +91 95964 69850
-        </a>
-        <a href="mailto:info@cobient.com" class="topbar__item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          info@cobient.com
-        </a>
-      </div>
-      <div class="topbar__right">
-        <span>Residency Road, Poloview, Srinagar 190001</span>
-        <span>·</span>
-        <span>Mon – Sat: 09:00 AM – 07:00 PM</span>
-      </div>
+  <!-- Lightweight Golden Silk Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-hex"></div>
+      <span class="preloader-arabic" dir="rtl">كونغوتن</span>
+      <span class="preloader-brand">KONGWATTAN</span>
+      <span class="preloader-sub">Beekeepers Since 1962</span>
     </div>
   </div>
 
-  <!-- Sticky Navigation -->
-  <header class="site-header">
-    <div class="container nav__inner">
-      <a href="index.html" class="brand" aria-label="Cobient Home">
-        <span class="brand__mark">C</span>
-        <span>Cobient<span class="brand__reg">®</span></span>
+  <!-- Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#hero-4d" class="brand-lockup" aria-label="Kongwattan Home">
+        <span class="brand-hex" aria-hidden="true">⬡</span>
+        <div>
+          <span class="brand-name">KONGWATTAN</span>
+          <span class="brand-tag">Since 1962 • J&amp;K</span>
+        </div>
       </a>
-
-      <nav class="nav__links" id="navMenu" aria-label="Primary Navigation">
-        <a href="#services" class="nav__link">Practices</a>
-        <a href="#solutions" class="nav__link">Architecture</a>
-        <a href="#engagement" class="nav__link">Engagement</a>
-        <a href="#process" class="nav__link">Process</a>
-        <a href="#work" class="nav__link">Case Studies</a>
-        <a href="contact.html" class="nav__link">Contact</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#hero-4d">4D Ritual</a>
+        <a href="#heritage">Heritage</a>
+        <a href="#collection">Collection</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#purity">Purity &amp; Lab</a>
+        <button type="button" class="nav-cta" data-open-order="500g">Order Now</button>
       </nav>
-
-      <div class="nav__actions">
-        <a href="contact.html" class="btn btn--primary btn--sm">Schedule Consultation</a>
-      </div>
-
-      <button class="nav__toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <canvas class="hero__canvas" id="heroMeshCanvas" aria-hidden="true"></canvas>
-      <div class="container hero__grid">
-        <div>
-          <span class="eyebrow">Established 2010 · Software Technology &amp; Solutions</span>
-          <h1 class="hero__title">
-            Enterprise web platforms &amp; <span>custom business software</span>
+  <!-- 4D LIGHTWEIGHT OPENING & TASTING HERO -->
+  <section id="hero-4d" class="hero-4d" aria-label="4D Interactive Opening and Tasting Experience">
+    <div class="hero-sticky">
+      <!-- Layer 0: Deep Atmospheric Backdrop -->
+      <div class="layer-z0" id="layerZ0">
+        <div class="ambient-sunbeam"></div>
+      </div>
+
+      <!-- Layer 1: Lightweight 60fps Golden Pollen & Honey Light Canvas -->
+      <canvas id="pollen-canvas" class="pollen-canvas" aria-hidden="true"></canvas>
+
+      <!-- Layer 2: 4D Perspective Stage (Opening -> Tasting) -->
+      <div class="stage-4d-wrapper">
+        <div class="stage-4d" id="stage4d">
+          <!-- Scene 01: The Opening -->
+          <div class="scene-card scene-opening is-active" id="sceneOpening">
+            <img
+              src="assets/images/hero-jar-opening.jpg"
+              alt="Kongwattan Natural Floral Honey Jar Opening with Golden Ribbon"
+              class="scene-img scene-img-opening"
+              id="openingImg"
+            />
+            <div class="honey-sheen"></div>
+            <div class="opening-lid-glow" aria-hidden="true"></div>
+          </div>
+
+          <!-- Scene 02: The Real Tasting -->
+          <div class="scene-card scene-tasting" id="sceneTasting">
+            <img
+              src="assets/images/hero-lady-tasting.jpg"
+              alt="Woman tasting pure golden Kongwattan Natural Floral Honey in warm Himalayan sunlight"
+              class="scene-img scene-img-tasting"
+            />
+            <div class="tasting-rim-light"></div>
+          </div>
+
+          <!-- Floating 4D Z-Depth Badges -->
+          <div class="float-badge badge-top-left" data-depth="45">
+            <span class="badge-dot"></span>
+            <span>Product of J&amp;K • Himalayas</span>
+          </div>
+          <div class="float-badge badge-bottom-right" data-depth="65">
+            <strong>100% Raw &amp; Organic</strong>
+            <span>Farm-to-Bottle Since 1962</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 3: Foreground Editorial Copy & 4D Controls -->
+      <div class="container hero-content">
+        <div class="hero-text-col">
+          <div class="hero-kicker">
+            <span class="arabic-script" dir="rtl">كونغوتن • عسل ازهار طبيعي</span>
+            <span class="divider-dot">•</span>
+            <span>Beekeepers Since 1962</span>
+          </div>
+          <h1 class="hero-title">
+            Taste the <span class="gold-italic">Living Gold</span> of Kashmir.
           </h1>
-          <p class="hero__desc">
-            From high-converting corporate websites and e-commerce stores to custom CRM, ERP, and mobile applications—Cobient® delivers resilient, maintainable engineering for organizations worldwide.
+          <p class="hero-subtitle" id="heroSubtitle">
+            Slowly harvested from chemical-free Himalayan blossoms, gently filtered to preserve every natural enzyme, and bottled at the source in Srinagar.
           </p>
-          <div class="hero__cta">
-            <a href="contact.html" class="btn btn--primary">
-              Get a Free Quote
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a href="#work" class="btn btn--outline-dark">Explore Our Work</a>
-          </div>
-          <div class="hero__metrics">
-            <div>
-              <div class="metric__val">15+ Years</div>
-              <div class="metric__label">Industry experience since 2010</div>
-            </div>
-            <div>
-              <div class="metric__val">500+</div>
-              <div class="metric__label">Websites &amp; apps delivered</div>
-            </div>
-            <div>
-              <div class="metric__val">4 Regions</div>
-              <div class="metric__label">India · Europe · USA · KSA</div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Executive Capabilities Matrix -->
-        <div class="hero-card" aria-label="Cobient Engineering Capabilities">
-          <div class="hero-card__header">
-            <span class="hero-card__heading">Engineering Scope</span>
-            <span class="hero-card__tag">99.9% SLA</span>
+          <!-- Interactive 4D Scene Controls -->
+          <div class="ritual-controls" role="group" aria-label="4D Opening Controls">
+            <button class="ritual-pill is-active" data-scene="opening" id="btnOpening">
+              <span class="pill-num">01</span> The Opening
+            </button>
+            <button class="ritual-pill" data-scene="tasting" id="btnTasting">
+              <span class="pill-num">02</span> The Tasting
+            </button>
+            <button class="ritual-replay" id="btnReplay" title="Replay 4D Opening Sequence">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              Replay 4D
+            </button>
           </div>
-          <div class="stack-list">
-            <div class="stack-item">
-              <div class="stack-item__left">
-                <div class="stack-item__icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-                </div>
-                <div>
-                  <div class="stack-item__title">Web Platforms &amp; E-Commerce</div>
-                  <div class="stack-item__sub">Responsive, SEO-ready &amp; conversion-focused</div>
-                </div>
-              </div>
-              <span class="stack-item__status">Responsive</span>
-            </div>
 
-            <div class="stack-item">
-              <div class="stack-item__left">
-                <div class="stack-item__icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                </div>
-                <div>
-                  <div class="stack-item__title">Custom CRM, ERP &amp; Billing</div>
-                  <div class="stack-item__sub">Automated workflows, cloud &amp; desktop apps</div>
-                </div>
-              </div>
-              <span class="stack-item__status">Enterprise</span>
-            </div>
-
-            <div class="stack-item">
-              <div class="stack-item__left">
-                <div class="stack-item__icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-                </div>
-                <div>
-                  <div class="stack-item__title">iOS &amp; Android Applications</div>
-                  <div class="stack-item__sub">Built for the 70%+ mobile-first audience</div>
-                </div>
-              </div>
-              <span class="stack-item__status">iOS / Android</span>
-            </div>
-          </div>
-          <div class="hero-card__footer">
-            <span class="tech-pill">PHP</span>
-            <span class="tech-pill">Laravel</span>
-            <span class="tech-pill">Symfony</span>
-            <span class="tech-pill">Node.js</span>
-            <span class="tech-pill">.NET</span>
-            <span class="tech-pill">MySQL</span>
+          <div class="hero-actions">
+            <a href="#collection" class="btn-primary">Explore 500g &amp; 1kg Jars</a>
+            <a href="#purity" class="btn-ghost">Verify Lab Purity &amp; Nutrition</a>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Enterprise Governance Strip -->
-    <div class="governance-bar">
-      <div class="container governance-bar__inner">
-        <span class="governance-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          NDA &amp; Full IP Ownership
-        </span>
-        <span class="governance-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          99.9% Production SLA
-        </span>
-        <span class="governance-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Weekly Agile Sprint Governance
-        </span>
-        <span class="governance-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          Global Delivery: India · Europe · USA · KSA
-        </span>
+      <!-- Scroll Cue -->
+      <div class="scroll-cue" id="scrollCue">
+        <span>Scroll to Unseal &amp; Taste</span>
+        <div class="scroll-line"><div class="scroll-dot"></div></div>
       </div>
     </div>
+  </section>
 
-    <!-- Industries Served Strip -->
-    <div class="trust-strip">
-      <div class="container trust-strip__inner">
-        <span class="trust-strip__label">Industries We Empower</span>
-        <div class="trust-strip__items">
-          <span class="trust-chip">E-Commerce</span>
-          <span class="trust-chip">Healthcare</span>
-          <span class="trust-chip">Education</span>
-          <span class="trust-chip">Real Estate</span>
-          <span class="trust-chip">Tourism &amp; Hospitality</span>
-          <span class="trust-chip">Biotech &amp; NGOs</span>
+  <!-- HERITAGE & TRUST STRIP -->
+  <section class="trust-strip" id="heritage">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <span class="trust-label">Heritage</span>
+        <strong>Beekeepers Since 1962</strong>
+      </div>
+      <div class="trust-item">
+        <span class="trust-label">Origin</span>
+        <strong>From the Blossoms of The Himalayas</strong>
+      </div>
+      <div class="trust-item">
+        <span class="trust-label">Certification</span>
+        <strong>FSSAI Lic. 21025411000278 • Halal</strong>
+      </div>
+      <div class="trust-item">
+        <span class="trust-label">Processed By</span>
+        <strong>Dept. of Agriculture &amp; NBB (Govt. of India)</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- FARM-TO-BOTTLE STORY -->
+  <section class="section story-section">
+    <div class="container story-grid">
+      <div class="story-media tilt-card">
+        <img src="assets/images/hero-lady-tasting.jpg" alt="Pure tasting moment of Kongwattan Natural Floral Honey" loading="lazy" />
+        <div class="story-caption">
+          <span>Pure. Natural. Healthy.</span>
+          <small>Unprocessed raw floral nectar from Kashmir</small>
+        </div>
+      </div>
+      <div class="story-copy">
+        <span class="section-eyebrow">Organic • Pure • Farm-to-Bottle</span>
+        <h2>Honesty, Authenticity &amp; Truly Natural Sweetness.</h2>
+        <p>
+          Kongwattan Honey is sourced from organic farms where bees thrive in clean, natural Himalayan environments. Our beekeepers follow traditional, chemical-free methods to ensure every drop remains pure and unadulterated.
+        </p>
+        <p>
+          The honey is gently harvested, slowly filtered to retain its natural enzymes, and bottled at the source in Srinagar to preserve freshness. Each batch undergoes strict quality and purity checks—free from additives, artificial flavors, or adulteration.
+        </p>
+        <div class="story-badges">
+          <span class="pill-tag">✓ 100% Organic</span>
+          <span class="pill-tag">✓ Halal Certified</span>
+          <span class="pill-tag">✓ No Additives</span>
+          <span class="pill-tag">✓ No Chemicals</span>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Core Services Section -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Core Capabilities</span>
-          <h2 class="section-title">Committed to your digital success</h2>
-          <p class="section-subtitle">
-            We build high-end, extensible internet, intranet, and extranet products aligned with modern web standards, security best practices, and measurable business outcomes.
-          </p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-card__icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
-            </div>
-            <h3 class="service-card__title">Website Designing &amp; UI/UX</h3>
-            <p class="service-card__desc">
-              Visually compelling, user-friendly, and mobile-responsive interfaces crafted to elevate your brand identity and turn visitors into customers.
-            </p>
-            <ul class="service-card__list">
-              <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Custom UI/UX wireframes &amp; mockups</li>
-              <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Website redesigns &amp; modernization</li>
-              <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 100% responsive across all devices</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-card__icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3 class="service-card__title">Web &amp; E-Commerce Development</h3>
-            <p class="service-card__desc">
-              Scalable, secure front-end and back-end web systems engineered for speed, SEO readiness, and effortless content updates from any device.
-            </p>
-            <ul class="service-card__list">
-              <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> PHP, Laravel, Symfony &amp; Node.js</li>
-              <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Custom e-commerce &amp; payment gateways</li>
-              <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Domain, hosting &amp; SSL management</li>
-            </ul>
-          </article>
-
-          <article class="service-card">
-            <div class="service-card__icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-            <h3 class="service-card__title">Custom Software &amp; Mobile Apps</h3>
-            <p class="service-card__desc">
-              Tailored CRM, ERP, billing, and cloud/desktop software alongside native iOS and Android apps designed to automate your operations.
-            </p>
-            <ul class="service-card__list">
-              <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Custom CRM, ERP &amp; billing platforms</li>
-              <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> iOS &amp; Android mobile app development</li>
-              <li><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Third-party project rescue &amp; audits</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Deep-Dive Solutions Splits -->
-    <section class="section section--subtle" id="solutions">
-      <div class="container">
-        <!-- Split 1 -->
-        <div class="split">
-          <div>
-            <span class="eyebrow">Web Engineering</span>
-            <h2 class="split__title">Architected for speed, security, and scale</h2>
-            <p class="split__text">
-              Whether you need a high-traffic e-commerce storefront, an enterprise CRM/ERP, or custom web portals, our engineers deliver clean, maintainable codebases built for long-term reliability.
-            </p>
-            <div class="feature-points">
-              <div class="feature-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Custom Software (CRM &amp; ERP)</div>
-              <div class="feature-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> E-Commerce Development</div>
-              <div class="feature-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Website Redesigning</div>
-              <div class="feature-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Web Hosting Solutions</div>
-            </div>
-          </div>
-
-          <div class="split__media">
-            <div class="split__card">
-              <div class="code-preview">
-                <span class="c-muted">// cobient.architecture.config</span><br />
-                <span class="c-blue">const</span> platform = {<br />
-                &nbsp;&nbsp;backend: [<span class="c-teal">"PHP"</span>, <span class="c-teal">"Laravel"</span>, <span class="c-teal">"Symfony"</span>, <span class="c-teal">"Node.js"</span>, <span class="c-teal">".NET"</span>],<br />
-                &nbsp;&nbsp;database: <span class="c-teal">"MySQL / Cloud SQL"</span>,<br />
-                &nbsp;&nbsp;security: <span class="c-amber">"SSL + Role-Based Access + Backups"</span>,<br />
-                &nbsp;&nbsp;delivery: <span class="c-amber">"Weekly Agile Sprints &amp; QA"</span><br />
-                };
-              </div>
-              <div class="kpi-mini-grid">
-                <div class="kpi-mini">
-                  <div class="kpi-mini__num">Weekly</div>
-                  <div class="kpi-mini__txt">Agile sprint demos &amp; reviews</div>
-                </div>
-                <div class="kpi-mini">
-                  <div class="kpi-mini__num">99.9%</div>
-                  <div class="kpi-mini__txt">Managed hosting uptime SLA</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Split 2 -->
-        <div class="split split--reverse">
-          <div>
-            <span class="eyebrow">Mobile-First &amp; Rescue</span>
-            <h2 class="split__title">Built for the 70%+ mobile audience</h2>
-            <p class="split__text">
-              Every website and native iOS/Android app we build is mobile-first from day one. Already stuck with a slow or unfinished build from another vendor? We audit, stabilize, and relaunch it cleanly.
-            </p>
-            <div class="feature-points">
-              <div class="feature-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> iOS &amp; Android Native Apps</div>
-              <div class="feature-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Easy Updates from Any Device</div>
-              <div class="feature-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free Phone &amp; Email Support</div>
-              <div class="feature-point"><svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Post-Launch Maintenance</div>
-            </div>
-          </div>
-
-          <div class="split__media">
-            <div class="split__card">
-              <h3 style="font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.75rem;">Common Developer Pitfalls We Eliminate</h3>
-              <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
-                Businesses often come to us after experiencing missed deadlines, hidden fees, rigid templates, or disappearing support. Our engagement model is built to prevent all four.
-              </p>
-              <div style="display: grid; gap: 0.75rem;">
-                <div style="padding: 0.85rem 1rem; background: #fff; border-radius: 10px; border: 1px solid var(--border-light); font-size: 0.9rem;">
-                  <strong>Transparent Contracts</strong> — Fixed scope, clear milestones, zero surprise charges.
-                </div>
-                <div style="padding: 0.85rem 1rem; background: #fff; border-radius: 10px; border: 1px solid var(--border-light); font-size: 0.9rem;">
-                  <strong>Dedicated QA &amp; Weekly Demos</strong> — Tested across browsers and devices before launch.
-                </div>
-                <div style="padding: 0.85rem 1rem; background: #fff; border-radius: 10px; border: 1px solid var(--border-light); font-size: 0.9rem;">
-                  <strong>Global &amp; Local Support</strong> — Serving Srinagar, India, Europe, USA, and KSA.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why Choose Cobient -->
-    <section class="section section--dark">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Why Choose Cobient®</span>
-          <h2 class="section-title">Technology, creativity, and business—threaded together</h2>
-          <p class="section-subtitle">
-            We automate repetitive workflows and build mobile-friendly, secure, and robust digital products designed to grow your revenue.
-          </p>
-        </div>
-
-        <div class="why-grid">
-          <div class="why-card">
-            <div class="why-card__num">01 / CMS CONTROL</div>
-            <h3 class="why-card__title">Update Content Anywhere</h3>
-            <p class="why-card__desc">Manage pages, products, and media effortlessly from desktop, tablet, or smartphone without touching code.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-card__num">02 / TRANSPARENCY</div>
-            <h3 class="why-card__title">Fixed Scope &amp; Clear Pricing</h3>
-            <p class="why-card__desc">Detailed proposals with milestone schedules and zero surprise charges from kickoff to handover.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-card__num">03 / CONVERSION</div>
-            <h3 class="why-card__title">Built to Increase Revenue</h3>
-            <p class="why-card__desc">Fast load times, intuitive UX, and SEO-ready markup engineered to convert visitors into qualified leads and sales.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-card__num">04 / SECURITY</div>
-            <h3 class="why-card__title">Privacy &amp; Data Protection</h3>
-            <p class="why-card__desc">HTTPS encryption, role-based access control, regular automated backups, and strict client confidentiality.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-card__num">05 / CODE RESCUE</div>
-            <h3 class="why-card__title">Fix Incomplete Builds</h3>
-            <p class="why-card__desc">Take over stalled or underperforming third-party websites, audit the stack, and relaunch cleanly.</p>
-          </div>
-          <div class="why-card">
-            <div class="why-card__num">06 / GLOBAL REACH</div>
-            <h3 class="why-card__title">Dedicated Remote Delivery</h3>
-            <p class="why-card__desc">Seamless collaboration from our Srinagar headquarters to teams across India, Europe, the USA, and KSA.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Enterprise Engagement Models -->
-    <section class="section section--subtle" id="engagement">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Engagement Models</span>
-          <h2 class="section-title">Structured for enterprise accountability</h2>
-          <p class="section-subtitle">
-            Flexible commercial and engineering models tailored to your internal team capacity, governance requirements, and delivery timeline.
-          </p>
-        </div>
-
-        <div class="engagement-grid">
-          <article class="engagement-card">
-            <div>
-              <span class="engagement-card__tag">Model 01 · Fixed Scope</span>
-              <h3 class="engagement-card__title">Turnkey Project Delivery</h3>
-              <p class="engagement-card__desc">
-                Ideal for defined web platforms, e-commerce launches, or custom CRM/ERP builds with fixed milestones, transparent pricing, and full QA sign-off.
-              </p>
-            </div>
-            <div class="engagement-card__meta">Fixed Milestones · Predictable Budget</div>
-          </article>
-
-          <article class="engagement-card">
-            <div>
-              <span class="engagement-card__tag">Model 02 · Embedded</span>
-              <h3 class="engagement-card__title">Dedicated Engineering Pod</h3>
-              <p class="engagement-card__desc">
-                Scale your roadmap with senior full-stack engineers integrated into your Slack, Jira, and Git workflows on predictable weekly Agile sprints.
-              </p>
-            </div>
-            <div class="engagement-card__meta">Weekly Sprints · Direct Engineering Access</div>
-          </article>
-
-          <article class="engagement-card">
-            <div>
-              <span class="engagement-card__tag">Model 03 · Modernization</span>
-              <h3 class="engagement-card__title">System Rescue &amp; Retainer</h3>
-              <p class="engagement-card__desc">
-                Take over incomplete third-party builds, harden security, optimize database performance, and maintain uptime under an ongoing SLA.
-              </p>
-            </div>
-            <div class="engagement-card__meta">Codebase Audit · 24/7 Monitoring &amp; Backups</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive 7-Phase Delivery Process -->
-    <section class="section" id="process">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Our Work Pattern</span>
-          <h2 class="section-title">From idea to launch in 7 structured phases</h2>
-          <p class="section-subtitle">
-            Every project follows a predictable, transparent engineering lifecycle so you always know what is being built and when it ships.
-          </p>
-        </div>
-
-        <div class="process-layout">
-          <div class="process-steps" id="processSteps" role="tablist" aria-label="7-Phase Delivery Process">
-            <!-- Populated/wired by app.js, with semantic fallback -->
-            <button class="process-step-btn is-active" data-phase="0" role="tab" aria-selected="true">
-              <span class="process-step-btn__num">01</span>
-              <span class="process-step-btn__title">Discovery &amp; Consultation</span>
-            </button>
-            <button class="process-step-btn" data-phase="1" role="tab" aria-selected="false">
-              <span class="process-step-btn__num">02</span>
-              <span class="process-step-btn__title">Planning &amp; Proposal</span>
-            </button>
-            <button class="process-step-btn" data-phase="2" role="tab" aria-selected="false">
-              <span class="process-step-btn__num">03</span>
-              <span class="process-step-btn__title">Design &amp; Mockups</span>
-            </button>
-            <button class="process-step-btn" data-phase="3" role="tab" aria-selected="false">
-              <span class="process-step-btn__num">04</span>
-              <span class="process-step-btn__title">Development</span>
-            </button>
-            <button class="process-step-btn" data-phase="4" role="tab" aria-selected="false">
-              <span class="process-step-btn__num">05</span>
-              <span class="process-step-btn__title">Testing &amp; Quality Assurance</span>
-            </button>
-            <button class="process-step-btn" data-phase="5" role="tab" aria-selected="false">
-              <span class="process-step-btn__num">06</span>
-              <span class="process-step-btn__title">Launch</span>
-            </button>
-            <button class="process-step-btn" data-phase="6" role="tab" aria-selected="false">
-              <span class="process-step-btn__num">07</span>
-              <span class="process-step-btn__title">Post-Launch Support</span>
-            </button>
-          </div>
-
-          <div class="process-detail" id="processDetail" role="tabpanel">
-            <div class="process-detail__phase" id="phaseNum">PHASE 01 OF 07</div>
-            <h3 class="process-detail__title" id="phaseTitle">Discovery &amp; Consultation</h3>
-            <p class="process-detail__desc" id="phaseDesc">
-              We begin with a free consultation to understand your business model, target audience, functional goals, and design preferences—ensuring total alignment before a single line of code is written.
-            </p>
-            <div class="process-detail__deliverables" style="margin-bottom: 0;">
-              <h4>Key Deliverables</h4>
-              <ul id="phaseDeliverables" style="display: grid; gap: 0.5rem; font-size: 0.92rem;">
-                <li>• Business requirements &amp; audience brief</li>
-                <li>• Technical feasibility &amp; stack recommendation</li>
-                <li>• Initial timeline &amp; budget alignment</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Work / Portfolio Showcase -->
-    <section class="section section--subtle" id="work">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Featured Work</span>
-          <h2 class="section-title">Solutions delivered across industries</h2>
-          <p class="section-subtitle">
-            Explore representative platforms, custom enterprise tools, and responsive digital experiences built for clients across India, Europe, the USA, and KSA.
-          </p>
-        </div>
-
-        <div class="portfolio-filters" role="group" aria-label="Filter projects by category">
-          <button class="filter-btn is-active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="web">Web Platforms</button>
-          <button class="filter-btn" data-filter="software">Custom ERP &amp; CRM</button>
-          <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
-          <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
-        </div>
-
-        <div class="portfolio-grid" id="portfolioGrid">
-          <article class="project-card" data-category="ecommerce" data-case-id="0" tabindex="0" role="button" aria-label="View case study: Multi-Vendor Artisan Marketplace">
-            <div class="project-card__thumb">
-              <span class="project-card__cat">E-Commerce</span>
-              <div class="project-card__metric">3.2× Faster Checkout</div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Multi-Vendor Artisan Marketplace</h3>
-              <p class="project-card__desc">Custom e-commerce platform with vendor dashboards, automated shipping rules, and mobile-first checkout.</p>
-              <div class="project-card__footer">
-                <div class="project-card__tags">
-                  <span class="tag-light">Laravel</span>
-                  <span class="tag-light">MySQL</span>
-                  <span class="tag-light">Payment API</span>
-                </div>
-                <span class="project-card__cta">Case study →</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="software" data-case-id="1" tabindex="0" role="button" aria-label="View case study: Healthcare Clinic &amp; Billing Suite">
-            <div class="project-card__thumb">
-              <span class="project-card__cat">Custom ERP &amp; CRM</span>
-              <div class="project-card__metric">40% Ops Time Saved</div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Healthcare Clinic &amp; Billing Suite</h3>
-              <p class="project-card__desc">Role-based patient management, appointment scheduling, electronic billing, and automated reporting.</p>
-              <div class="project-card__footer">
-                <div class="project-card__tags">
-                  <span class="tag-light">PHP / Symfony</span>
-                  <span class="tag-light">MySQL</span>
-                  <span class="tag-light">Cloud</span>
-                </div>
-                <span class="project-card__cta">Case study →</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="web" data-case-id="2" tabindex="0" role="button" aria-label="View case study: University Admissions &amp; LMS Portal">
-            <div class="project-card__thumb">
-              <span class="project-card__cat">Web Platform</span>
-              <div class="project-card__metric">99.9% Uptime</div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">University Admissions &amp; LMS Portal</h3>
-              <p class="project-card__desc">High-concurrency educational portal supporting online admissions, fee collection, and student records.</p>
-              <div class="project-card__footer">
-                <div class="project-card__tags">
-                  <span class="tag-light">.NET</span>
-                  <span class="tag-light">Responsive UI</span>
-                  <span class="tag-light">SSO</span>
-                </div>
-                <span class="project-card__cta">Case study →</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="mobile" data-case-id="3" tabindex="0" role="button" aria-label="View case study: Hospitality &amp; Tour Booking App">
-            <div class="project-card__thumb">
-              <span class="project-card__cat">Mobile App</span>
-              <div class="project-card__metric">iOS &amp; Android</div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Hospitality &amp; Tour Booking App</h3>
-              <p class="project-card__desc">Mobile booking companion for Kashmir &amp; international travelers with real-time itinerary and concierge chat.</p>
-              <div class="project-card__footer">
-                <div class="project-card__tags">
-                  <span class="tag-light">Node.js</span>
-                  <span class="tag-light">Mobile API</span>
-                  <span class="tag-light">Push Alerts</span>
-                </div>
-                <span class="project-card__cta">Case study →</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="software" data-case-id="4" tabindex="0" role="button" aria-label="View case study: Real Estate &amp; Lead Management CRM">
-            <div class="project-card__thumb">
-              <span class="project-card__cat">Custom ERP &amp; CRM</span>
-              <div class="project-card__metric">Real-Time Inventory</div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Real Estate &amp; Lead Management CRM</h3>
-              <p class="project-card__desc">Automated lead capture, property matching, agent pipeline tracking, and client document vaults.</p>
-              <div class="project-card__footer">
-                <div class="project-card__tags">
-                  <span class="tag-light">Laravel</span>
-                  <span class="tag-light">REST API</span>
-                  <span class="tag-light">Analytics</span>
-                </div>
-                <span class="project-card__cta">Case study →</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="web" data-case-id="5" tabindex="0" role="button" aria-label="View case study: Biotech &amp; NGO Transparency Hub">
-            <div class="project-card__thumb">
-              <span class="project-card__cat">Web Platform</span>
-              <div class="project-card__metric">WCAG AA Accessible</div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Biotech &amp; NGO Transparency Hub</h3>
-              <p class="project-card__desc">Multilingual public portal with research publications, donor reporting, and secure intranet workflows.</p>
-              <div class="project-card__footer">
-                <div class="project-card__tags">
-                  <span class="tag-light">PHP</span>
-                  <span class="tag-light">SEO</span>
-                  <span class="tag-light">Intranet</span>
-                </div>
-                <span class="project-card__cta">Case study →</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Client Partnerships / Testimonials -->
-    <section class="section" style="padding-bottom: 1rem;">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Client Partnerships</span>
-          <h2 class="section-title">Trusted by growing organizations</h2>
-          <p class="section-subtitle">
-            Long-term relationships built on on-time delivery, transparent communication, and dependable post-launch support.
-          </p>
-        </div>
-
-        <div class="testimonials-grid">
-          <article class="testimonial-card">
-            <p class="testimonial-card__quote">
-              “Cobient® transformed our legacy billing and patient scheduling into a fast, reliable cloud suite. Their weekly sprint updates and post-launch support have been exceptional.”
-            </p>
-            <div class="testimonial-card__author">
-              <div class="testimonial-card__name">Director of Operations</div>
-              <div class="testimonial-card__role">Healthcare &amp; Diagnostics · Srinagar</div>
-            </div>
-          </article>
-
-          <article class="testimonial-card">
-            <p class="testimonial-card__quote">
-              “We brought an incomplete e-commerce build from another vendor to Cobient®. They audited the codebase, fixed every mobile bottleneck, and launched on schedule.”
-            </p>
-            <div class="testimonial-card__author">
-              <div class="testimonial-card__name">Founder &amp; Managing Partner</div>
-              <div class="testimonial-card__role">Retail &amp; E-Commerce · India &amp; Europe</div>
-            </div>
-          </article>
-
-          <article class="testimonial-card">
-            <p class="testimonial-card__quote">
-              “Their engineering team understands both design and business logic. Updating content from any device is effortless, and their response time is unmatched.”
-            </p>
-            <div class="testimonial-card__author">
-              <div class="testimonial-card__name">Head of Digital Initiatives</div>
-              <div class="testimonial-card__role">Education &amp; Institutional Portal · KSA</div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Accordion -->
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-header section-header--center">
-          <span class="eyebrow">Frequently Asked Questions</span>
-          <h2 class="section-title">Do you have questions?</h2>
-          <p class="section-subtitle">
-            Clear answers on our services, quality assurance, project rescue, international delivery, and data security.
-          </p>
-        </div>
-
-        <div class="faq-list" id="faqList">
-          <div class="faq-item is-open">
-            <button class="faq-trigger" aria-expanded="true">
-              <span>What makes Cobient® different from other development agencies?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-            <div class="faq-panel" style="max-height: 240px;">
-              <div class="faq-panel__inner">
-                We combine transparent fixed-scope contracts, weekly Agile sprint demos, dedicated QA testing, and direct post-launch phone and email support—building long-term partnerships rather than one-off handoffs.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false">
-              <span>How do you ensure the quality and reliability of your services?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel__inner">
-                Every release undergoes dedicated Quality Assurance across browsers, mobile viewports, page-speed benchmarks, SEO readiness checks, and security validation before going live.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false">
-              <span>Do you provide post-launch support and maintenance?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel__inner">
-                Yes. We provide ongoing maintenance, automated backups, security updates, performance monitoring, and free phone/email support so your platform stays fast and protected.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false">
-              <span>Can you redesign or fix a website or software developed by another company?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel__inner">
-                Absolutely. We regularly take over incomplete, outdated, or poorly performing third-party websites and software projects, audit the codebase, and either stabilize or redesign them cleanly.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-trigger" aria-expanded="false">
-              <span>How do you handle data privacy and security?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel__inner">
-                We follow strict confidentiality agreements, enforce SSL/TLS encryption, implement role-based access controls and parameterized database queries, and maintain encrypted backups to safeguard your business data.
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bottom CTA Banner -->
-    <section class="section" style="padding-top: 1rem;">
-      <div class="container">
-        <div class="cta-banner">
-          <div>
-            <h2 class="cta-banner__title">Ready? Let’s build something remarkable together.</h2>
-            <p class="cta-banner__sub">
-              Call us today or request a tailored proposal—we might just be the perfect engineering partner for your business.
-            </p>
-          </div>
-          <div class="cta-banner__actions">
-            <a href="tel:+919596469850" class="btn btn--outline-dark">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              +91 95964 69850
-            </a>
-            <a href="contact.html" class="btn btn--primary">Get a Free Quote</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Professional Footer -->
-  <footer class="site-footer">
+  <!-- PRODUCT & PACKAGING PORTFOLIO -->
+  <section class="section collection-section" id="collection">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="brand" aria-label="Cobient Home">
-            <span class="brand__mark">C</span>
-            <span>Cobient<span class="brand__reg">®</span></span>
-          </a>
-          <p class="footer-brand-desc">
-            Software Technology &amp; Solutions. Building scalable websites, custom CRM/ERP software, and mobile apps for businesses worldwide since 2010.
+      <div class="section-header">
+        <span class="section-eyebrow">Signature Harvest • Batch 260012/N</span>
+        <h2>The Portfolio &amp; Packaging</h2>
+        <p>Explore our farm-to-bottle harvests and authentic Kashmiri packaging designs, crafted for purity and provenance.</p>
+      </div>
+
+      <!-- Product SKUs -->
+      <div class="sku-grid">
+        <article class="sku-card tilt-card">
+          <div class="sku-badge">Most Popular</div>
+          <div class="sku-img-wrap">
+            <img src="assets/images/label-wrap-500g.jpg" alt="Kongwattan 500g Jar Label Wrap" loading="lazy" />
+          </div>
+          <div class="sku-body">
+            <div class="sku-meta">
+              <span>Net Weight: 500 gms</span>
+              <span>Mfg: Nov 2026</span>
+            </div>
+            <h3>Kongwattan Floral Honey — 500g</h3>
+            <p>Ideal daily wellness jar with our signature Kashmir Shikara &amp; Himalayan Blossoms seal.</p>
+            <div class="sku-footer">
+              <div class="sku-price">₹699 <span>INR</span></div>
+              <button type="button" class="btn-sm" data-open-order="500g">Order 500g</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="sku-card tilt-card">
+          <div class="sku-badge sku-badge-gold">Family Reserve</div>
+          <div class="sku-img-wrap">
+            <img src="assets/images/label-wrap-1kg.jpg" alt="Kongwattan 1kg Jar Label Wrap" loading="lazy" />
+          </div>
+          <div class="sku-body">
+            <div class="sku-meta">
+              <span>Net Weight: 1 kg</span>
+              <span>Mfg: Nov 2026</span>
+            </div>
+            <h3>Kongwattan Floral Honey — 1 kg</h3>
+            <p>Full-kilogram family harvest, slowly filtered to preserve raw enzymes and antioxidants.</p>
+            <div class="sku-footer">
+              <div class="sku-price">₹1,398 <span>INR</span></div>
+              <button type="button" class="btn-sm" data-open-order="1kg">Order 1kg</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Brand Label Gallery -->
+      <div class="gallery-header">
+        <h3>Official Label &amp; Packaging Showcase</h3>
+        <span>Click any artwork to inspect in full detail</span>
+      </div>
+      <div class="portfolio-gallery">
+        <button class="gallery-item tilt-card" data-full="assets/images/product-infographic.jpg" data-title="Kongwattan Bottle &amp; Benefits Infographic">
+          <img src="assets/images/product-infographic.jpg" alt="Kongwattan Bottle and Benefits Infographic" loading="lazy" />
+          <span>Bottle &amp; Benefits</span>
+        </button>
+        <button class="gallery-item tilt-card" data-full="assets/images/label-front-back.jpg" data-title="Front &amp; Back Die-Cut Jar Label">
+          <img src="assets/images/label-front-back.jpg" alt="Front and Back Jar Label" loading="lazy" />
+          <span>Front &amp; Back Label</span>
+        </button>
+        <button class="gallery-item tilt-card" data-full="assets/images/label-alt-seal.jpg" data-title="Product of J&amp;K Seal &amp; Die-Cut Edition">
+          <img src="assets/images/label-alt-seal.jpg" alt="Product of J&K Seal and Label" loading="lazy" />
+          <span>Product of J&amp;K Seal</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NATURE'S SWEETEST MEDICINE -->
+  <section class="section benefits-section" id="benefits">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Nature's Sweetest Medicine</span>
+        <h2>Wellness in Every Spoon</h2>
+        <p>Kongwattan Honey is more than flavor—it is raw Himalayan vitality preserved without heat or chemicals.</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">⬡</div>
+          <h3>Rich in Nutrition</h3>
+          <p>Packed with natural vitamins, minerals, and live enzymes retained through slow, gentle filtration.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✚</div>
+          <h3>Boosts Immunity</h3>
+          <p>Helps strengthen your body's natural defenses with authentic, unadulterated floral nectar.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">⚡</div>
+          <h3>Natural Energy</h3>
+          <p>A clean, wholesome source of lasting energy without refined sugars or artificial additives.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">💧</div>
+          <h3>Soothes &amp; Heals</h3>
+          <p>Traditionally trusted to soothe coughs, calm sore throats, and support natural recovery.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🌿</div>
+          <h3>Good for Digestion</h3>
+          <p>Supports healthy digestion naturally with gentle prebiotic properties of raw floral honey.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">✦</div>
+          <h3>Rich in Antioxidants</h3>
+          <p>Nourishes skin from within and protects against oxidative stress with pure botanical compounds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PURITY, CRYSTALLIZATION & NUTRITION -->
+  <section class="section purity-section" id="purity">
+    <div class="container purity-grid">
+      <div class="purity-education">
+        <span class="section-eyebrow">Signs of Real Raw Honey</span>
+        <h2>Why Pure Honey Changes</h2>
+        <div class="edu-card">
+          <h3>What is the White Layer?</h3>
+          <p>
+            A white layer on top is a natural sign of pure honey. It may be natural beeswax, pollen, or naturally occurring crystals—a hallmark of unprocessed, raw honey.
           </p>
         </div>
-
-        <div>
-          <h4 class="footer-col__title">Navigation</h4>
-          <ul class="footer-links">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#solutions">Solutions</a></li>
-            <li><a href="#process">Our Process</a></li>
-            <li><a href="#work">Featured Work</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-          </ul>
+        <div class="edu-card">
+          <h3>What is Crystallization?</h3>
+          <p>
+            Natural honey tends to crystallize over time, especially in cooler temperatures. Glucose in honey converts into tiny crystals naturally. <strong>Do not refrigerate.</strong> Simply warm the jar gently in hot water (below 45°C) to bring it back to liquid form.
+          </p>
         </div>
-
-        <div>
-          <h4 class="footer-col__title">Services</h4>
-          <ul class="footer-links">
-            <li><a href="#services">Website Designing</a></li>
-            <li><a href="#services">Web Development</a></li>
-            <li><a href="#services">E-Commerce Solutions</a></li>
-            <li><a href="#services">Custom CRM &amp; ERP</a></li>
-            <li><a href="#services">Mobile App Development</a></li>
-            <li><a href="#services">Hosting &amp; Maintenance</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-col__title">Srinagar Office</h4>
-          <ul class="footer-links">
-            <li>Residency Road, Poloview<br />Srinagar, J&amp;K 190001, India</li>
-            <li><a href="tel:+919596469850">+91 95964 69850</a></li>
-            <li><a href="mailto:info@cobient.com">info@cobient.com</a></li>
-            <li>Mon – Sat: 09:00 AM – 07:00 PM</li>
-          </ul>
+        <div class="batch-box">
+          <div><span>Batch No.</span><strong>260012 /N</strong></div>
+          <div><span>Mfg Date</span><strong>November 2026</strong></div>
+          <div><span>Best Before</span><strong>18 Months</strong></div>
+          <div><span>FSSAI Lic.</span><strong>21025411000278</strong></div>
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <span>Copyright &copy; 2026 Cobient&reg; All Rights Reserved.</span>
-        <div style="display: flex; gap: 1.5rem;">
-          <a href="contact.html">Privacy &amp; Security</a>
-          <a href="contact.html">Request Consultation</a>
+      <div class="nutrition-panel">
+        <div class="nutrition-header">
+          <h3>Nutritional Value</h3>
+          <span>Average Value per 100 g</span>
         </div>
+        <table class="nutrition-table">
+          <thead>
+            <tr>
+              <th>Nutrient</th>
+              <th>Per 100g</th>
+              <th>% RDA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Energy</td><td>304 kcal</td><td>15%</td></tr>
+            <tr><td>Carbohydrates</td><td>82.4 g</td><td>28%</td></tr>
+            <tr><td>— of which Sugars</td><td>82.1 g</td><td>0%</td></tr>
+            <tr><td>Dietary Fibre</td><td>0 g</td><td>0.5%</td></tr>
+            <tr><td>Protein</td><td>0.3 g</td><td>0.5%</td></tr>
+            <tr><td>Fat</td><td>0 g</td><td>0%</td></tr>
+            <tr><td>Sodium</td><td>4 mg</td><td>&lt;1%</td></tr>
+            <tr><td>Potassium</td><td>52 mg</td><td>1.5%</td></tr>
+            <tr><td>Calcium</td><td>6 mg</td><td>&lt;1%</td></tr>
+            <tr><td>Iron</td><td>0.4 mg</td><td>&lt;1%</td></tr>
+            <tr><td>Magnesium</td><td>2 mg</td><td>&lt;1%</td></tr>
+            <tr><td>Phosphorus</td><td>4 mg</td><td>&lt;1%</td></tr>
+            <tr><td>Water Content</td><td>17 g</td><td>—</td></tr>
+          </tbody>
+        </table>
       </div>
+    </div>
+  </section>
+
+  <!-- FOOTER & CONTACT -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="arabic-script" dir="rtl">كونغوتن</span>
+        <h3>KONGWATTAN NATURALS</h3>
+        <p>Natural Floral Honey • Beekeepers Since 1962</p>
+        <p class="footer-gov">
+          Processed by Department of Agriculture and Farmers Welfare (Honey Processing Unit Lalmandi Sgr) • Sponsored by National Bee Board (NBB) under National Beekeeping &amp; Honey Mission (NBHM), Ministry of Agriculture &amp; Farmers Welfare, Govt of India.
+        </p>
+      </div>
+      <div class="footer-contact">
+        <h4>Produced, Packaged &amp; Marketed By</h4>
+        <p><strong>M/S Kongwattan Naturals</strong></p>
+        <p>Padshahi Bagh Wanposh Lane,<br />Srinagar - 190008, J&amp;K UT, India</p>
+        <p class="contact-links">
+          <a href="mailto:care@kongwattannaturals.com">care@kongwattannaturals.com</a><br />
+          <a href="https://www.kongwattannaturals.com" target="_blank" rel="noopener">www.kongwattannaturals.com</a>
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Kongwattan Naturals. All rights reserved.</span>
+      <span>100% Premium Quality • Satisfaction 100% Money Back Guarantee</span>
     </div>
   </footer>
 
-  <!-- Case Study Detail Modal -->
-  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle" hidden>
-    <div class="modal-dialog">
-      <div class="modal-header">
+  <!-- Sticky Mobile "Order Now" Bar -->
+  <div class="mobile-sticky-bar" id="mobileStickyBar" aria-label="Quick Order Bar">
+    <div class="msb-info">
+      <strong id="msbPrice">₹699</strong>
+      <span id="msbLabel">500g • Raw Floral Honey</span>
+    </div>
+    <button type="button" class="msb-btn" data-open-order="500g">Order Now</button>
+  </div>
+
+  <!-- Slide-Over Quick-Buy Order Drawer -->
+  <div class="order-backdrop" id="orderBackdrop" aria-hidden="true"></div>
+  <aside class="order-drawer" id="orderDrawer" aria-hidden="true" role="dialog" aria-label="Quick Order Kongwattan Honey">
+    <div class="drawer-header">
+      <div>
+        <span class="drawer-eyebrow">Farm-to-Bottle • Batch 260012/N</span>
+        <h3>Quick Order</h3>
+      </div>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close Order Drawer">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Pack Size Selector -->
+      <div class="drawer-section">
+        <label class="drawer-label">1. Select Jar Size</label>
+        <div class="pack-options">
+          <button type="button" class="pack-option is-selected" data-sku="500g" data-price="699">
+            <span class="pack-weight">500g Jar</span>
+            <strong>₹699</strong>
+          </button>
+          <button type="button" class="pack-option" data-sku="1kg" data-price="1398">
+            <span class="pack-weight">1 kg Jar</span>
+            <strong>₹1,398</strong>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quantity & Total -->
+      <div class="drawer-section qty-row">
         <div>
-          <span class="eyebrow" id="caseModalCat" style="margin-bottom: 0.35rem;">E-COMMERCE</span>
-          <h3 class="modal-title" id="caseModalTitle">Multi-Vendor Artisan Marketplace</h3>
+          <label class="drawer-label">2. Quantity</label>
+          <span class="qty-sub">Free purity seal included</span>
         </div>
-        <button class="modal-close" id="caseModalClose" aria-label="Close case study">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <div class="qty-stepper">
+          <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+          <span id="qtyValue">1</span>
+          <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <div class="drawer-summary">
+        <span>Total Payable</span>
+        <strong id="orderTotal">₹699 INR</strong>
+      </div>
+
+      <!-- Payment / Channel Choice -->
+      <div class="drawer-section">
+        <label class="drawer-label">3. Preferred Order Method</label>
+        <div class="pay-options">
+          <button type="button" class="pay-chip is-selected" data-method="whatsapp">WhatsApp Order</button>
+          <button type="button" class="pay-chip" data-method="upi">UPI / Pay on Delivery</button>
+          <button type="button" class="pay-chip" data-method="email">Email Inquiry</button>
+        </div>
+        <p class="upi-hint" id="upiHint" hidden>
+          We'll confirm your order &amp; share our official <strong>Kongwattan Naturals UPI QR</strong> on WhatsApp/Email before dispatch.
+        </p>
+      </div>
+
+      <!-- Delivery Details Form -->
+      <form id="orderForm" class="drawer-form">
+        <label class="drawer-label">4. Delivery Details</label>
+        <input type="text" id="custName" placeholder="Full Name *" required />
+        <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" required />
+        <input type="text" id="custCity" placeholder="City &amp; Pincode (e.g., Srinagar 190008) *" required />
+        <textarea id="custAddress" rows="2" placeholder="House / Street Address (optional for quick inquiry)"></textarea>
+
+        <button type="submit" class="drawer-submit" id="orderSubmitBtn">
+          Send Order via WhatsApp
         </button>
-      </div>
-      <div class="modal-metric-bar">
-        <span class="modal-metric-label">Measured Outcome</span>
-        <strong class="modal-metric-val" id="caseModalMetric">3.2× Faster Checkout</strong>
-      </div>
-      <div class="modal-body">
-        <div class="modal-block">
-          <h4>The Challenge</h4>
-          <p id="caseModalChallenge"></p>
-        </div>
-        <div class="modal-block">
-          <h4>Architecture &amp; Solution</h4>
-          <p id="caseModalSolution"></p>
-        </div>
-        <div class="modal-block">
-          <h4>Key Deliverables</h4>
-          <ul id="caseModalDeliverables" class="modal-list"></ul>
+      </form>
+
+      <div class="order-confirmation" id="orderConfirmation" hidden>
+        <div class="confirm-badge">✓ Order Summary Ready</div>
+        <p id="confirmText"></p>
+        <div class="confirm-actions">
+          <a id="waDirectLink" href="#" target="_blank" rel="noopener" class="btn-primary">Open WhatsApp</a>
+          <a id="emailDirectLink" href="#" class="btn-sm">Send via Email</a>
         </div>
       </div>
-      <div class="modal-footer">
-        <div class="project-card__tags" id="caseModalTags"></div>
-        <a href="contact.html" class="btn btn--primary btn--sm">Request Similar Build</a>
-      </div>
+    </div>
+  </aside>
+
+  <!-- Lightbox Modal for Portfolio Labels -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image Preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close Preview">✕</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
     </div>
   </div>
 

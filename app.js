@@ -1,442 +1,433 @@
-/**
- * Cobient® — Interactive UI & Navigation Controller
- */
 (() => {
   'use strict';
 
-  /* 1. Mobile Navigation Toggle */
-  const navToggle = document.getElementById('navToggle');
-  const navMenu = document.getElementById('navMenu');
+  const preloader = document.getElementById('preloader');
+  const header = document.getElementById('siteHeader');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.querySelector('.nav-links');
 
-  if (navToggle && navMenu) {
-    navToggle.addEventListener('click', () => {
-      const isOpen = navMenu.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded', String(isOpen));
-    });
+  const heroSection = document.getElementById('hero-4d');
+  const stage4d = document.getElementById('stage4d');
+  const layerZ0 = document.getElementById('layerZ0');
+  const sceneOpening = document.getElementById('sceneOpening');
+  const sceneTasting = document.getElementById('sceneTasting');
+  const btnOpening = document.getElementById('btnOpening');
+  const btnTasting = document.getElementById('btnTasting');
+  const btnReplay = document.getElementById('btnReplay');
+  const heroSubtitle = document.getElementById('heroSubtitle');
+  const scrollCue = document.getElementById('scrollCue');
 
-    navMenu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+  let activeScene = 'opening';
+  let userLockedScene = false;
+  let autoTimer = null;
+
+  // 1. Fast Preloader Dismissal
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      preloader?.classList.add('is-done');
+      startAutoChoreography();
+    }, 450);
+  });
+
+  // Fallback if load already fired
+  if (document.readyState === 'complete') {
+    setTimeout(() => {
+      preloader?.classList.add('is-done');
+      startAutoChoreography();
+    }, 450);
   }
 
-  /* 2. Interactive 7-Phase Delivery Process */
-  const phases = [
-    {
-      num: 'PHASE 01 OF 07',
-      title: 'Discovery & Consultation',
-      desc: 'We begin with a free consultation to understand your business model, target audience, functional goals, and design preferences—ensuring total alignment before a single line of code is written.',
-      deliverables: [
-        'Business requirements & audience brief',
-        'Technical feasibility & stack recommendation',
-        'Initial timeline & budget alignment'
-      ]
-    },
-    {
-      num: 'PHASE 02 OF 07',
-      title: 'Planning & Proposal',
-      desc: 'We translate your requirements into a structured project roadmap, defining clear scope, milestones, architecture, and transparent pricing with zero hidden fees.',
-      deliverables: [
-        'Detailed scope & milestone schedule',
-        'Information architecture & sitemap',
-        'Transparent contract & cost breakdown'
-      ]
-    },
-    {
-      num: 'PHASE 03 OF 07',
-      title: 'Design & Mockups',
-      desc: 'Our designers craft clean UI/UX wireframes and visual mockups tailored to your brand identity, iterating with you until every screen feels intuitive and sharp.',
-      deliverables: [
-        'Interactive wireframes & layout concepts',
-        'Responsive desktop & mobile UI mockups',
-        'Design system (typography, colors, components)'
-      ]
-    },
-    {
-      num: 'PHASE 04 OF 07',
-      title: 'Development',
-      desc: 'Our engineers turn approved designs into clean, scalable, and secure front-end and back-end code using modern frameworks such as Laravel, Symfony, Node.js, .NET, and MySQL.',
-      deliverables: [
-        'Weekly Agile progress demos',
-        'Clean, documented front-end & API code',
-        'Database schema & role-based security'
-      ]
-    },
-    {
-      num: 'PHASE 05 OF 07',
-      title: 'Testing & Quality Assurance',
-      desc: 'Before launch, our QA team rigorously tests responsiveness, page speed, SEO readiness, form validation, and cross-browser compatibility across real devices.',
-      deliverables: [
-        'Cross-browser & mobile viewport verification',
-        'Performance, speed & SEO readiness audit',
-        'Security & data-handling validation'
-      ]
-    },
-    {
-      num: 'PHASE 06 OF 07',
-      title: 'Launch',
-      desc: 'Once you sign off, we deploy your website or application cleanly to your chosen domain with SSL encryption, optimized hosting, and zero-downtime cutover.',
-      deliverables: [
-        'Production server & SSL configuration',
-        'DNS & domain cutover verification',
-        'Admin training & handover documentation'
-      ]
-    },
-    {
-      num: 'PHASE 07 OF 07',
-      title: 'Post-Launch Support',
-      desc: 'Our relationship continues after go-live with automated backups, security updates, performance monitoring, and free phone and email support whenever you need us.',
-      deliverables: [
-        'Scheduled backups & security patching',
-        'Free phone & email technical support',
-        'Continuous enhancements as you scale'
-      ]
+  // 2. Scene Switching (01 Opening <-> 02 Tasting)
+  function setScene(sceneName, fromUser = false) {
+    if (fromUser) {
+      userLockedScene = true;
+      clearTimeout(autoTimer);
     }
-  ];
+    if (activeScene === sceneName) return;
+    activeScene = sceneName;
 
-  const processStepsEl = document.getElementById('processSteps');
-  const phaseNumEl = document.getElementById('phaseNum');
-  const phaseTitleEl = document.getElementById('phaseTitle');
-  const phaseDescEl = document.getElementById('phaseDesc');
-  const phaseDeliverablesEl = document.getElementById('phaseDeliverables');
-
-  if (processStepsEl && phaseNumEl && phaseTitleEl && phaseDescEl && phaseDeliverablesEl) {
-    const stepButtons = Array.from(processStepsEl.querySelectorAll('.process-step-btn'));
-
-    const selectPhase = (index) => {
-      const data = phases[index];
-      if (!data) return;
-
-      stepButtons.forEach((btn, idx) => {
-        const active = idx === index;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', String(active));
-      });
-
-      phaseNumEl.textContent = data.num;
-      phaseTitleEl.textContent = data.title;
-      phaseDescEl.textContent = data.desc;
-      phaseDeliverablesEl.innerHTML = data.deliverables
-        .map((item) => `<li>• ${item}</li>`)
-        .join('');
-    };
-
-    stepButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.phase);
-        selectPhase(idx);
-      });
-    });
-  }
-
-  /* 3. Portfolio Category Filter */
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  if (filterButtons.length && projectCards.length) {
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-
-        filterButtons.forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-
-        projectCards.forEach((card) => {
-          const match = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('is-hidden', !match);
-        });
-      });
-    });
-  }
-
-  /* 4. FAQ Accordion */
-  const faqItems = document.querySelectorAll('.faq-item');
-
-  if (faqItems.length) {
-    faqItems.forEach((item) => {
-      const trigger = item.querySelector('.faq-trigger');
-      const panel = item.querySelector('.faq-panel');
-      if (!trigger || !panel) return;
-
-      trigger.addEventListener('click', () => {
-        const isOpen = item.classList.contains('is-open');
-
-        faqItems.forEach((other) => {
-          other.classList.remove('is-open');
-          const otherTrigger = other.querySelector('.faq-trigger');
-          const otherPanel = other.querySelector('.faq-panel');
-          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
-          if (otherPanel) otherPanel.style.maxHeight = null;
-        });
-
-        if (!isOpen) {
-          item.classList.add('is-open');
-          trigger.setAttribute('aria-expanded', 'true');
-          panel.style.maxHeight = `${panel.scrollHeight}px`;
-        }
-      });
-    });
-  }
-
-  /* 5. Contact Form Validation & Submission */
-  const contactForm = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-
-  if (contactForm && formStatus) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const name = contactForm.querySelector('#name')?.value.trim();
-      const phone = contactForm.querySelector('#phone')?.value.trim();
-      const email = contactForm.querySelector('#email')?.value.trim();
-      const service = contactForm.querySelector('#service')?.value;
-      const budget = contactForm.querySelector('#budget')?.value;
-      const timeline = contactForm.querySelector('#timeline')?.value;
-      const details = contactForm.querySelector('#details')?.value.trim();
-
-      if (!name || !email || !details) {
-        formStatus.textContent = 'Please complete your name, email address, and project requirements.';
-        formStatus.style.background = '#fef2f2';
-        formStatus.style.borderColor = '#fecaca';
-        formStatus.style.color = '#991b1b';
-        formStatus.classList.add('is-visible');
-        return;
+    if (sceneName === 'opening') {
+      sceneOpening.classList.add('is-active');
+      sceneTasting.classList.remove('is-active');
+      btnOpening.classList.add('is-active');
+      btnTasting.classList.remove('is-active');
+      if (heroSubtitle) {
+        heroSubtitle.textContent =
+          'Slowly harvested from chemical-free Himalayan blossoms, gently filtered to preserve every natural enzyme, and bottled at the source in Srinagar.';
       }
-
-      const scopeSummary = [service, budget, timeline].filter(Boolean).join(' · ');
-      formStatus.innerHTML = `<strong>Thank you, ${name}!</strong> Your inquiry (<strong>${scopeSummary || 'Custom Project'}</strong>) has been prepared. Our Srinagar team will reach out to <strong>${email}</strong>${phone ? ` or <strong>${phone}</strong>` : ''} within 1 business day.`;
-      formStatus.style.background = '#ecfdf5';
-      formStatus.style.borderColor = '#a7f3d0';
-      formStatus.style.color = '#065f46';
-      formStatus.classList.add('is-visible');
-      contactForm.reset();
-    });
+    } else {
+      sceneTasting.classList.add('is-active');
+      sceneOpening.classList.remove('is-active');
+      btnTasting.classList.add('is-active');
+      btnOpening.classList.remove('is-active');
+      if (heroSubtitle) {
+        heroSubtitle.textContent =
+          'Unfiltered, unheated, and alive with raw botanical aroma—experience the pure, velvety sweetness of Kashmir in every spoon.';
+      }
+    }
   }
 
-  /* 6. Subtle Architectural Mesh Canvas (Hero Background) */
+  function startAutoChoreography() {
+    clearTimeout(autoTimer);
+    userLockedScene = false;
+    setScene('opening', false);
+    autoTimer = setTimeout(() => {
+      if (!userLockedScene && window.scrollY < 120) {
+        setScene('tasting', false);
+      }
+    }, 3200);
+  }
+
+  btnOpening?.addEventListener('click', () => setScene('opening', true));
+  btnTasting?.addEventListener('click', () => setScene('tasting', true));
+  btnReplay?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    startAutoChoreography();
+  });
+
+  // 3. 4D Spatial Parallax & Idle Breathing (60fps Lerp)
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  let lastPointerMove = 0;
+
+  window.addEventListener('pointermove', (e) => {
+    const nx = (e.clientX / window.innerWidth) * 2 - 1;
+    const ny = (e.clientY / window.innerHeight) * 2 - 1;
+    targetX = nx;
+    targetY = ny;
+    lastPointerMove = performance.now();
+  }, { passive: true });
+
+  // 4. Lightweight Canvas Golden Pollen & Light Motes
+  const canvas = document.getElementById('pollen-canvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  let particles = [];
+  let cw = 0;
+  let ch = 0;
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = canvas.clientWidth;
+    ch = canvas.clientHeight;
+    canvas.width = cw * dpr;
+    canvas.height = ch * dpr;
+    ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initParticles() {
+    particles = Array.from({ length: 52 }, () => ({
+      x: Math.random() * (cw || window.innerWidth),
+      y: Math.random() * (ch || window.innerHeight),
+      z: 0.3 + Math.random() * 0.9,
+      r: 1.1 + Math.random() * 2.6,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: -0.15 - Math.random() * 0.32,
+      alpha: 0.25 + Math.random() * 0.55,
+      phase: Math.random() * Math.PI * 2,
+    }));
+  }
+
+  resizeCanvas();
+  initParticles();
+  window.addEventListener('resize', resizeCanvas, { passive: true });
+
+  // 5. Scroll Handler (Header + Scroll-Scrubbed 4D Opening -> Tasting)
+  function onScroll() {
+    const sy = window.scrollY;
+    header?.classList.toggle('is-scrolled', sy > 36);
+
+    if (scrollCue) {
+      scrollCue.style.opacity = sy > 80 ? '0' : '1';
+    }
+
+    if (heroSection && !userLockedScene) {
+      const heroRect = heroSection.getBoundingClientRect();
+      const totalScrollable = Math.max(1, heroSection.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -heroRect.top / totalScrollable));
+
+      if (progress > 0.34 && sy > 40) {
+        setScene('tasting', false);
+      } else if (progress <= 0.2 && sy > 20) {
+        setScene('opening', false);
+      }
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Main 4D Render Loop (pauses when tab hidden or hero offscreen)
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const meshCanvas = document.getElementById('heroMeshCanvas');
 
-  if (meshCanvas && !prefersReducedMotion) {
-    const ctx = meshCanvas.getContext('2d');
-    let width = 0;
-    let height = 0;
-    let nodes = [];
+  function tick(now) {
+    if (!prefersReducedMotion && !document.hidden) {
+      const heroInView = heroSection ? heroSection.getBoundingClientRect().bottom > 0 : true;
 
-    const resize = () => {
-      const rect = meshCanvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      meshCanvas.width = width * dpr;
-      meshCanvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (heroInView) {
+        // Gentle idle breathing if pointer hasn't moved recently
+        if (now - lastPointerMove > 2200) {
+          targetX = Math.sin(now * 0.0007) * 0.35;
+          targetY = Math.cos(now * 0.00055) * 0.25;
+        }
 
-      const count = Math.min(Math.floor((width * height) / 26000), 42);
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22,
-        r: 1.3
-      }));
-    };
+        currentX += (targetX - currentX) * 0.07;
+        currentY += (targetY - currentY) * 0.07;
 
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
+        if (stage4d) {
+          const rotY = currentX * 8.5;
+          const rotX = -currentY * 7.0;
+          const shiftX = currentX * 12;
+          const shiftY = currentY * 10;
+          stage4d.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0)`;
+        }
 
-      for (let i = 0; i < nodes.length; i += 1) {
-        const n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
+        if (layerZ0) {
+          layerZ0.style.transform = `translate3d(${(-currentX * 18).toFixed(1)}px, ${(-currentY * 14).toFixed(1)}px, 0) scale(1.08)`;
+        }
 
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
+        // Draw golden pollen motes
+        if (ctx && cw > 0 && ch > 0) {
+          ctx.clearRect(0, 0, cw, ch);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx + currentX * 0.35 * p.z;
+            p.y += p.vy;
+            p.phase += 0.02;
 
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
-        ctx.fill();
+            if (p.y < -10) p.y = ch + 10;
+            if (p.x < -10) p.x = cw + 10;
+            if (p.x > cw + 10) p.x = -10;
 
-        for (let j = i + 1; j < nodes.length; j += 1) {
-          const m = nodes[j];
-          const dist = Math.hypot(n.x - m.x, n.y - m.y);
-          if (dist < 140) {
-            const alpha = (1 - dist / 140) * 0.22;
+            const shimmer = 0.65 + 0.35 * Math.sin(p.phase);
             ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
+            ctx.arc(p.x, p.y, p.r * p.z, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(249, 217, 118, ${(p.alpha * shimmer).toFixed(3)})`;
+            ctx.fill();
           }
         }
       }
-
-      requestAnimationFrame(draw);
-    };
-
-    window.addEventListener('resize', resize);
-    resize();
-    requestAnimationFrame(draw);
-  }
-
-  /* 7. Subtle Scroll-Triggered Reveal */
-  const revealTargets = document.querySelectorAll(
-    '.service-card, .split, .why-card, .engagement-card, .project-card, .testimonial-card, .faq-item, .cta-banner'
-  );
-
-  if (revealTargets.length && 'IntersectionObserver' in window && !prefersReducedMotion) {
-    revealTargets.forEach((el) => el.classList.add('reveal'));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    revealTargets.forEach((el) => observer.observe(el));
-  }
-
-  /* 8. Clickable Case Study Modal */
-  const caseStudies = [
-    {
-      cat: 'E-Commerce',
-      title: 'Multi-Vendor Artisan Marketplace',
-      metric: '3.2× Faster Checkout',
-      challenge: 'Regional craft sellers struggled with a slow, fragmented checkout flow and manual order reconciliation across spreadsheets.',
-      solution: 'Engineered a multi-vendor Laravel marketplace with isolated seller portals, automated shipping rate calculation, and a streamlined one-page mobile checkout.',
-      deliverables: [
-        'Vendor onboarding, inventory & payout dashboard',
-        'Multi-currency payment gateway integration',
-        'Mobile-first checkout with sub-second page transitions'
-      ],
-      tags: ['Laravel', 'MySQL', 'Payment API']
-    },
-    {
-      cat: 'Custom ERP & CRM',
-      title: 'Healthcare Clinic & Billing Suite',
-      metric: '40% Ops Time Saved',
-      challenge: 'Multi-department clinics were relying on disconnected desktop billing tools and paper appointment logs, causing patient bottlenecks.',
-      solution: 'Built a unified, role-based cloud suite in Symfony and MySQL covering patient intake, doctor scheduling, automated invoicing, and audit logs.',
-      deliverables: [
-        'Role-based access for reception, doctors & billing',
-        'Automated PDF invoicing & daily financial reconciliation',
-        'Encrypted cloud database with scheduled backups'
-      ],
-      tags: ['PHP / Symfony', 'MySQL', 'Cloud']
-    },
-    {
-      cat: 'Web Platform',
-      title: 'University Admissions & LMS Portal',
-      metric: '99.9% Uptime',
-      challenge: 'Peak admissions traffic repeatedly overwhelmed the legacy static portal, stalling student registrations and fee payments.',
-      solution: 'Re-architected the admissions and student record portal on .NET with queued application processing, SSO authentication, and responsive mobile forms.',
-      deliverables: [
-        'High-concurrency online application & document upload',
-        'Integrated fee collection & receipt generation',
-        'Single Sign-On (SSO) & student record management'
-      ],
-      tags: ['.NET', 'Responsive UI', 'SSO']
-    },
-    {
-      cat: 'Mobile App',
-      title: 'Hospitality & Tour Booking App',
-      metric: 'iOS & Android',
-      challenge: 'Travelers booking multi-day itineraries lacked real-time schedule updates, offline access, and direct concierge communication.',
-      solution: 'Delivered cross-platform iOS and Android apps backed by a Node.js API for live booking confirmations, itinerary tracking, and push alerts.',
-      deliverables: [
-        'Native-feel iOS & Android booking companion',
-        'Real-time itinerary sync & push notifications',
-        'Direct in-app concierge messaging'
-      ],
-      tags: ['Node.js', 'Mobile API', 'Push Alerts']
-    },
-    {
-      cat: 'Custom ERP & CRM',
-      title: 'Real Estate & Lead Management CRM',
-      metric: 'Real-Time Inventory',
-      challenge: 'Property agents lost qualified inquiries across WhatsApp, email, and spreadsheets with no centralized pipeline visibility.',
-      solution: 'Developed a custom Laravel CRM that captures web leads automatically, matches prospects to live inventory, and tracks agent follow-ups.',
-      deliverables: [
-        'Automated lead capture & agent assignment rules',
-        'Live property inventory & client document vault',
-        'Executive conversion & pipeline analytics'
-      ],
-      tags: ['Laravel', 'REST API', 'Analytics']
-    },
-    {
-      cat: 'Web Platform',
-      title: 'Biotech & NGO Transparency Hub',
-      metric: 'WCAG AA Accessible',
-      challenge: 'An international research initiative needed a compliant, multilingual public portal paired with a private donor reporting intranet.',
-      solution: 'Built an accessible, SEO-structured PHP web platform with searchable research archives and a secure role-gated intranet for stakeholders.',
-      deliverables: [
-        'WCAG AA accessible multilingual public portal',
-        'Searchable research & publication repository',
-        'Private donor reporting intranet'
-      ],
-      tags: ['PHP', 'SEO', 'Intranet']
     }
-  ];
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 
-  const caseModal = document.getElementById('caseModal');
-  if (caseModal) {
-    const closeBtn = document.getElementById('caseModalClose');
-    const catEl = document.getElementById('caseModalCat');
-    const titleEl = document.getElementById('caseModalTitle');
-    const metricEl = document.getElementById('caseModalMetric');
-    const challengeEl = document.getElementById('caseModalChallenge');
-    const solutionEl = document.getElementById('caseModalSolution');
-    const deliverablesEl = document.getElementById('caseModalDeliverables');
-    const tagsEl = document.getElementById('caseModalTags');
-
-    const openCaseModal = (index) => {
-      const data = caseStudies[index];
-      if (!data) return;
-
-      catEl.textContent = data.cat;
-      titleEl.textContent = data.title;
-      metricEl.textContent = data.metric;
-      challengeEl.textContent = data.challenge;
-      solutionEl.textContent = data.solution;
-      deliverablesEl.innerHTML = data.deliverables.map((d) => `<li>• ${d}</li>`).join('');
-      tagsEl.innerHTML = data.tags.map((t) => `<span class="tag-light">${t}</span>`).join('');
-
-      caseModal.hidden = false;
-      document.body.style.overflow = 'hidden';
-      closeBtn?.focus();
-    };
-
-    const closeCaseModal = () => {
-      caseModal.hidden = true;
-      document.body.style.overflow = '';
-    };
-
-    document.querySelectorAll('.project-card[data-case-id]').forEach((card) => {
-      card.addEventListener('click', () => openCaseModal(Number(card.dataset.caseId)));
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openCaseModal(Number(card.dataset.caseId));
-        }
+  // 6. Subtle 3D Tilt on Portfolio & SKU Cards
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
       });
     });
-
-    closeBtn?.addEventListener('click', closeCaseModal);
-    caseModal.addEventListener('click', (e) => {
-      if (e.target === caseModal) closeCaseModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !caseModal.hidden) closeCaseModal();
-    });
   }
+
+  // 7. Mobile Navigation
+  mobileMenuBtn?.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('is-open');
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navLinks?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('is-open');
+      mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // 8. Portfolio Label Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  document.querySelectorAll('.gallery-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const fullSrc = item.getAttribute('data-full');
+      const title = item.getAttribute('data-title') || '';
+      if (lightboxImg && fullSrc) {
+        lightboxImg.src = fullSrc;
+        lightboxImg.alt = title;
+      }
+      if (lightboxCaption) lightboxCaption.textContent = title;
+      lightbox?.classList.add('is-open');
+      lightbox?.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  function closeLightbox() {
+    lightbox?.classList.remove('is-open');
+    lightbox?.setAttribute('aria-hidden', 'true');
+  }
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeLightbox();
+      closeOrderDrawer();
+    }
+  });
+
+  // 9. Quick-Buy Order Drawer & Sticky Mobile Bar
+  const orderDrawer = document.getElementById('orderDrawer');
+  const orderBackdrop = document.getElementById('orderBackdrop');
+  const drawerClose = document.getElementById('drawerClose');
+  const packOptions = document.querySelectorAll('.pack-option');
+  const payChips = document.querySelectorAll('.pay-chip');
+  const qtyMinus = document.getElementById('qtyMinus');
+  const qtyPlus = document.getElementById('qtyPlus');
+  const qtyValue = document.getElementById('qtyValue');
+  const orderTotal = document.getElementById('orderTotal');
+  const upiHint = document.getElementById('upiHint');
+  const orderSubmitBtn = document.getElementById('orderSubmitBtn');
+  const orderForm = document.getElementById('orderForm');
+  const orderConfirmation = document.getElementById('orderConfirmation');
+  const confirmText = document.getElementById('confirmText');
+  const waDirectLink = document.getElementById('waDirectLink');
+  const emailDirectLink = document.getElementById('emailDirectLink');
+  const msbPrice = document.getElementById('msbPrice');
+  const msbLabel = document.getElementById('msbLabel');
+
+  const orderState = {
+    sku: '500g',
+    unitPrice: 699,
+    qty: 1,
+    method: 'whatsapp',
+  };
+
+  function updateOrderUI() {
+    const total = orderState.unitPrice * orderState.qty;
+    const formatted = `₹${total.toLocaleString('en-IN')}`;
+    if (qtyValue) qtyValue.textContent = String(orderState.qty);
+    if (orderTotal) orderTotal.textContent = `${formatted} INR`;
+    if (msbPrice) msbPrice.textContent = formatted;
+    if (msbLabel) msbLabel.textContent = `${orderState.qty}× ${orderState.sku} • Raw Floral Honey`;
+
+    packOptions.forEach((opt) => {
+      opt.classList.toggle('is-selected', opt.dataset.sku === orderState.sku);
+    });
+    payChips.forEach((chip) => {
+      chip.classList.toggle('is-selected', chip.dataset.method === orderState.method);
+    });
+
+    if (upiHint) upiHint.hidden = orderState.method !== 'upi';
+    if (orderSubmitBtn) {
+      if (orderState.method === 'whatsapp') orderSubmitBtn.textContent = 'Send Order via WhatsApp';
+      else if (orderState.method === 'upi') orderSubmitBtn.textContent = 'Request UPI QR & Confirm';
+      else orderSubmitBtn.textContent = 'Send Order via Email';
+    }
+  }
+
+  function openOrderDrawer(sku) {
+    if (sku === '1kg') {
+      orderState.sku = '1kg';
+      orderState.unitPrice = 1398;
+    } else if (sku === '500g') {
+      orderState.sku = '500g';
+      orderState.unitPrice = 699;
+    }
+    if (orderConfirmation) orderConfirmation.hidden = true;
+    updateOrderUI();
+    orderDrawer?.classList.add('is-open');
+    orderBackdrop?.classList.add('is-open');
+    orderDrawer?.setAttribute('aria-hidden', 'false');
+    navLinks?.classList.remove('is-open');
+  }
+
+  function closeOrderDrawer() {
+    orderDrawer?.classList.remove('is-open');
+    orderBackdrop?.classList.remove('is-open');
+    orderDrawer?.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('[data-open-order]').forEach((btn) => {
+    btn.addEventListener('click', () => openOrderDrawer(btn.getAttribute('data-open-order')));
+  });
+  drawerClose?.addEventListener('click', closeOrderDrawer);
+  orderBackdrop?.addEventListener('click', closeOrderDrawer);
+
+  packOptions.forEach((opt) => {
+    opt.addEventListener('click', () => {
+      orderState.sku = opt.dataset.sku || '500g';
+      orderState.unitPrice = Number(opt.dataset.price || 699);
+      updateOrderUI();
+    });
+  });
+
+  payChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      orderState.method = chip.dataset.method || 'whatsapp';
+      updateOrderUI();
+    });
+  });
+
+  qtyMinus?.addEventListener('click', () => {
+    if (orderState.qty > 1) {
+      orderState.qty -= 1;
+      updateOrderUI();
+    }
+  });
+  qtyPlus?.addEventListener('click', () => {
+    if (orderState.qty < 20) {
+      orderState.qty += 1;
+      updateOrderUI();
+    }
+  });
+
+  orderForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('custName')?.value.trim() || '';
+    const phone = document.getElementById('custPhone')?.value.trim() || '';
+    const city = document.getElementById('custCity')?.value.trim() || '';
+    const address = document.getElementById('custAddress')?.value.trim() || '';
+    const total = (orderState.unitPrice * orderState.qty).toLocaleString('en-IN');
+
+    const methodLabel =
+      orderState.method === 'whatsapp'
+        ? 'WhatsApp Order'
+        : orderState.method === 'upi'
+        ? 'UPI / Pay on Delivery'
+        : 'Email Inquiry';
+
+    const message = [
+      'Hello Kongwattan Naturals,',
+      `I would like to order:`,
+      `• Product: Kongwattan Natural Floral Honey (${orderState.sku} Jar)`,
+      `• Quantity: ${orderState.qty}`,
+      `• Total: ₹${total} INR`,
+      `• Batch: 260012 /N`,
+      `• Payment Preference: ${methodLabel}`,
+      `• Name: ${name}`,
+      `• Phone: ${phone}`,
+      `• City/Pincode: ${city}`,
+      address ? `• Address: ${address}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const encoded = encodeURIComponent(message);
+    const waUrl = `https://wa.me/?text=${encoded}`;
+    const mailUrl = `mailto:care@kongwattannaturals.com?subject=${encodeURIComponent(
+      `Order: ${orderState.qty}x Kongwattan ${orderState.sku} Honey`
+    )}&body=${encoded}`;
+
+    if (waDirectLink) waDirectLink.href = waUrl;
+    if (emailDirectLink) emailDirectLink.href = mailUrl;
+    if (confirmText) {
+      confirmText.textContent = `${orderState.qty}× ${orderState.sku} Jar (₹${total} INR) for ${name} (${city}). Choose WhatsApp or Email below to send immediately:`;
+    }
+    if (orderConfirmation) orderConfirmation.hidden = false;
+
+    if (orderState.method === 'email') {
+      window.location.href = mailUrl;
+    } else {
+      window.open(waUrl, '_blank', 'noopener');
+    }
+  });
 })();
